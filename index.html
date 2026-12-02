@@ -378,7 +378,10 @@ function lock(){SY=scrollY;const b=document.body.style;b.position="fixed";b.top=
 function unlock(){const b=document.body.style;b.position=b.top=b.left=b.right=b.overflow="";scrollTo(0,SY)}
 $("dlg").addEventListener("close",()=>{unlock();history.replaceState(null,"",location.pathname+location.search)});
 $("dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("dlg").close()});
-$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){S.cat=b.dataset.k;render()}});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;S.cat=b.dataset.k;render();
+  const sec=$("grid").querySelector(".sec");if(!sec)return;
+  const y=sec.getBoundingClientRect().top+scrollY-document.querySelector(".bar").offsetHeight-12;
+  scrollTo({top:Math.max(0,y),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 $("grid").addEventListener("click",e=>{if(e.target.closest("a"))return;const a=e.target.closest(".it");if(a)open(a.dataset.id)});
 $("grid").addEventListener("keydown",e=>{const a=e.target.closest(".it");if(a&&(e.key==="Enter"||e.key===" ")){e.preventDefault();open(a.dataset.id)}});
 $("lsw").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.l===LG)return;LG=b.dataset.l;
