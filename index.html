@@ -54,6 +54,7 @@ h1{font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.02em;margin:0;f
 .ord{position:relative;padding:28px 24px 24px;display:flex;flex-direction:column;gap:10px}
 .ord h2{margin:0;font-size:30px;color:var(--yel)}
 .ord p{margin:0;color:var(--mute)}
+.ord .oi{color:var(--ink);font-size:17px;margin:4px 0 10px}
 .ord ol{margin:4px 0;padding-left:22px;display:grid;gap:4px}
 .ord form{display:grid;gap:6px;margin-top:6px}
 .ord label{font-size:14px;color:var(--mute);margin-top:4px}
@@ -117,6 +118,7 @@ main{padding-block:26px 48px}
 .b-sold{background:rgb(232 68 42/.14);color:#ff9a87;border-color:rgb(232 68 42/.4)}
 .empty{padding:40px 0;color:var(--mute);text-align:center}
 dialog{border:1px solid var(--line);border-radius:20px;padding:0;width:min(860px,calc(100vw - 24px));background:var(--panel);color:var(--ink)}
+dialog:has(.ord){width:min(480px,calc(100vw - 24px))}
 dialog{overscroll-behavior:contain;max-height:calc(100dvh - 24px);overflow-y:auto}
 dialog::backdrop{background:rgb(4 5 20/.75)}
 .dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative}
@@ -189,10 +191,7 @@ tr:{loc:"tr-TR",sub:"Pokémon TCG Türkiye · Collector",sub2:"Koleksiyon, slab'
  sold:"Bu ürün satıldı. Benzerleri için yazabilirsin.",pcBtn:"PriceCharting'te gör",
  dl:{set:"Set",no:"No.",cond:"Durum",ver:"Versiyon",lang:"Dil"},
  waItem:d=>`Merhaba! Bahodex'te "${d}" ile ilgileniyorum. Güncel fiyatı nedir?`,waGen:"Merhaba! Bahodex koleksiyonunu gördüm, bir kart hakkında yazmak istiyorum.",
- so:"Özel Sipariş",soIntro:"Selam! Aklında belirli bir ürün mü var? Hangisini istediğini yaz, ben senin için buraya getirteyim.",
- soSteps:["Formu doldur, isteğin WhatsApp'tan bana gelsin.","Ürünü araştırırım. Teslim süresi her üründe farklı, bunu sana ayrıca bildiririm.","Fiyat ve süre netleşince kapora ile siparişin kesinleşir.","Ürün gelince sana ulaştırırım."],
- f:{item:"Ürün",itemPh:"Örn. Evolving Skies ETB veya Umbreon VMAX PSA 10",type:"Tür",types:["PSA slab","Raw kart","Sealed (ETB, booster box …)","Diğer"],lang:"Dil",langs:["Farketmez","İngilizce","Japonca","Çince"],note:"Not (grade, bütçe, adet …)",opt:"İsteğe bağlı",name:"Adın",send:"WhatsApp ile gönder"},
- soMsg:"Merhaba! Bahodex üzerinden özel sipariş vermek istiyorum.",m:{item:"Ürün",type:"Tür",lang:"Dil",note:"Not",name:"İsim"}},
+ so:"Özel Sipariş",soIntro:"Selam! Belirli bir kart ya da ürün mü arıyorsun? Bana yaz, kapora ile siparişini ver, gerisini özelden birlikte konuşalım.",soMsg:"Merhaba! Bahodex üzerinden özel sipariş vermek istiyorum. Aradığım ürün: "},
 en:{loc:"en-US",sub:"Pokémon TCG Türkiye · Collector",sub2:"Collection, slabs, 🇯🇵 and 🇬🇧 cards. Message me to buy.",catL:"Category",
  cats:{all:"All",psa:"PSA Slab",sealed:"Sealed",raw:"Raw Card"},sec:{psa:"PSA Slabs",sealed:"Sealed Products",raw:"Raw Cards"},stats:{psa:"PSA slabs",raw:"Raw cards",sealed:"Sealed",sale:"For sale"},
  st:{satilik:"For sale",satildi:"Sold"},lang:{EN:"English",JP:"Japanese",CN:"Chinese"},
@@ -202,10 +201,7 @@ en:{loc:"en-US",sub:"Pokémon TCG Türkiye · Collector",sub2:"Collection, slabs
  sold:"This item is sold. Message me for similar ones.",pcBtn:"View on PriceCharting",
  dl:{set:"Set",no:"No.",cond:"Condition",ver:"Version",lang:"Language"},
  waItem:d=>`Hi! I'm interested in "${d}" on Bahodex. What's the current price?`,waGen:"Hi! I saw the Bahodex collection and would like to ask about a card.",
- so:"Special Order",soIntro:"Hey! Looking for a specific product? Tell me which one you want and I'll have it shipped here for you.",
- soSteps:["Fill in the form, your request reaches me on WhatsApp.","I look into it. Delivery time is different for every product, so I'll let you know for yours.","Once price and timing are clear, a deposit confirms your order.","When it arrives, I get it to you."],
- f:{item:"Product",itemPh:"E.g. Evolving Skies ETB or Umbreon VMAX PSA 10",type:"Type",types:["PSA slab","Raw card","Sealed (ETB, booster box …)","Other"],lang:"Language",langs:["Any","English","Japanese","Chinese"],note:"Note (grade, budget, quantity …)",opt:"Optional",name:"Your name",send:"Send via WhatsApp"},
- soMsg:"Hi! I'd like to place a special order via Bahodex.",m:{item:"Product",type:"Type",lang:"Language",note:"Note",name:"Name"}},
+ so:"Special Order",soIntro:"Hey! Looking for a specific card or product? Get in touch, place a deposit, and we'll sort out everything else privately.",soMsg:"Hi! I'd like to place a special order via Bahodex. I'm looking for: "},
 de:{loc:"de-DE",sub:"Pokémon TCG Türkiye · Collector",sub2:"Sammlung, Slabs, 🇯🇵 und 🇬🇧 Karten. Schreib mir, um zu kaufen.",catL:"Kategorie",
  cats:{all:"Alle",psa:"PSA Slab",sealed:"Sealed",raw:"Raw Karte"},sec:{psa:"PSA Slabs",sealed:"Sealed-Produkte",raw:"Raw Karten"},stats:{psa:"PSA Slabs",raw:"Raw Karten",sealed:"Sealed",sale:"Verfügbar"},
  st:{satilik:"Verfügbar",satildi:"Verkauft"},lang:{EN:"Englisch",JP:"Japanisch",CN:"Chinesisch"},
@@ -215,10 +211,7 @@ de:{loc:"de-DE",sub:"Pokémon TCG Türkiye · Collector",sub2:"Sammlung, Slabs, 
  sold:"Dieser Artikel ist verkauft. Schreib mir gern wegen ähnlicher Stücke.",pcBtn:"Auf PriceCharting ansehen",
  dl:{set:"Set",no:"Nr.",cond:"Zustand",ver:"Version",lang:"Sprache"},
  waItem:d=>`Hallo! Ich interessiere mich auf Bahodex für "${d}". Was ist der aktuelle Preis?`,waGen:"Hallo! Ich habe die Bahodex-Sammlung gesehen und möchte wegen einer Karte schreiben.",
- so:"Sonderbestellung",soIntro:"Hey, moin! Du möchtest ein bestimmtes Produkt haben? Sag mir, welches du willst, und ich lasse es hierher liefern.",
- soSteps:["Formular ausfüllen, deine Anfrage kommt per WhatsApp bei mir an.","Ich finde es für dich heraus. Die Lieferzeit ist bei jedem Produkt anders, die sage ich dir dann.","Wenn Preis und Zeit klar sind, macht eine Anzahlung deine Bestellung fix.","Sobald es da ist, bekommst du es von mir."],
- f:{item:"Produkt",itemPh:"z. B. Evolving Skies ETB oder Umbreon VMAX PSA 10",type:"Art",types:["PSA Slab","Raw Karte","Sealed (ETB, Booster Box …)","Sonstiges"],lang:"Sprache",langs:["Egal","Englisch","Japanisch","Chinesisch"],note:"Notiz (Grade, Budget, Anzahl …)",opt:"Optional",name:"Dein Name",send:"Per WhatsApp senden"},
- soMsg:"Hallo! Ich möchte über Bahodex eine Sonderbestellung aufgeben.",m:{item:"Produkt",type:"Art",lang:"Sprache",note:"Notiz",name:"Name"}}
+ so:"Sonderbestellung",soIntro:"Hey, moin! Du suchst eine bestimmte Karte oder ein bestimmtes Produkt? Melde dich bei mir, mach eine Anzahlung, und alles Weitere besprechen wir privat.",soMsg:"Hallo! Ich möchte über Bahodex eine Sonderbestellung aufgeben. Ich suche: "}
 };
 let LG="tr";
 try{const q=new URLSearchParams(location.search).get("lang")||sessionStorage.getItem("lang");if(L[q])LG=q}catch(e){}
@@ -332,24 +325,13 @@ function header(){
 }
 function openOrder(){
   const d=$("dlg");
-  const t=T(),f=t.f,opts=a=>a.map(x=>`<option>${x}</option>`).join("");
+  const t=T();
   d.innerHTML=`<div class="ord"><button class="x" aria-label="${t.close}">×</button>
     <h2>${t.so}</h2>
-    <p>${t.soIntro}</p>
-    <ol>${t.soSteps.map(x=>`<li>${x}</li>`).join("")}</ol>
-    <form id="of">
-      <label for="o-item">${f.item}</label><input id="o-item" required placeholder="${f.itemPh}">
-      <label for="o-type">${f.type}</label><select id="o-type">${opts(f.types)}</select>
-      <label for="o-lang">${f.lang}</label><select id="o-lang">${opts(f.langs)}</select>
-      <label for="o-note">${f.note}</label><textarea id="o-note" rows="3" placeholder="${f.opt}"></textarea>
-      <label for="o-name">${f.name}</label><input id="o-name" placeholder="${f.opt}">
-      <button class="btn wa" type="submit">${ICON.wa}${f.send}</button>
-    </form></div>`;
+    <p class="oi">${t.soIntro}</p>
+    <a class="btn wa" href="https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t.soMsg)}" target="_blank" rel="noopener">${ICON.wa}WhatsApp</a>
+    <a class="btn ig" href="${igDM()}" target="_blank" rel="noopener">${ICON.ig}Instagram</a></div>`;
   d.querySelector(".x").onclick=()=>d.close();
-  $("of").onsubmit=e=>{e.preventDefault();
-    const v=id=>$(id).value.trim();
-    const m=T().m,msg=`${T().soMsg}\n${m.item}: ${v("o-item")}\n${m.type}: ${v("o-type")}\n${m.lang}: ${v("o-lang")}${v("o-note")?`\n${m.note}: `+v("o-note"):""}${v("o-name")?`\n${m.name}: `+v("o-name"):""}`;
-    const a=document.createElement("a");a.href=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(msg)}`;a.target="_blank";a.rel="noopener";a.click()};
   if(!d.open){lock();d.showModal();}
   d.querySelector(".x").focus({preventScroll:true});d.scrollTop=0;
   if(location.hash!=="#ozel-siparis")history.replaceState(null,"","#ozel-siparis");
