@@ -266,6 +266,7 @@ function open(id){
   </div><button class="x" aria-label="Kapat">×</button></div>`;
   d.querySelector(".x").onclick=()=>d.close();
   if(!d.open)d.showModal();
+  d.querySelector(".x").focus({preventScroll:true});d.scrollTop=0;
   if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
 }
 $("dlg").addEventListener("close",()=>history.replaceState(null,"",location.pathname+location.search));
