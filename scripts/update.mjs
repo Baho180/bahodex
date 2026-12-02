@@ -6,6 +6,7 @@
 // - lädt fehlende Produktbilder nach img/
 import fs from "node:fs/promises";
 import { parseCSV, rowKey } from "./csv.mjs";
+import { cutout } from "./cutout.mjs";
 
 const BASE = "https://tcgcsv.com/tcgplayer";
 const UA = { headers: { "User-Agent": "bahodex-site-updater" } };
@@ -82,14 +83,20 @@ await fs.writeFile("data/prices.json", JSON.stringify({
   p: keep
 }, null, 1) + "\n");
 
-// ---------- 4. Bilder ----------
+// ---------- 4. Bilder (freigestellt, transparenter Hintergrund) ----------
 await fs.mkdir("img", { recursive: true });
 for (const pid of pids) {
-  const f = `img/${pid}.jpg`;
-  if (await fs.stat(f).catch(() => null)) continue;
-  for (const size of ["in_1000x1000", "400w", "200w"]) {
+  const out = `img/${pid}.webp`;
+  if (await fs.stat(out).catch(() => null)) continue;
+  let buf = null;
+  const local = `img/${pid}.jpg`;
+  if (await fs.stat(local).catch(() => null)) buf = await fs.readFile(local);
+  else for (const size of ["in_1000x1000", "400w", "200w"]) {
     const r = await fetch(`https://tcgplayer-cdn.tcgplayer.com/product/${pid}_${size}.jpg`, UA);
-    if (r.ok) { await fs.writeFile(f, Buffer.from(await r.arrayBuffer())); console.log("img", f, size); break; }
+    if (r.ok) { buf = Buffer.from(await r.arrayBuffer()); break; }
   }
+  if (!buf) { console.warn("no image", pid); continue; }
+  try { await cutout(buf, out); console.log("img", out); } catch (e) { console.warn("cutout failed", pid, e.message); }
+  await fs.rm(local, { force: true });
 }
 console.log(`rows ${rows.length}, new matches ${newMatches}, priced ${Object.keys(keep).length}, usdTry ${usdTry}`);
