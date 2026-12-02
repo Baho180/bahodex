@@ -90,7 +90,9 @@ main{padding-block:26px 48px}
 .tag{background:var(--yel);color:#14183a;font-weight:800;font-size:22px;padding:3px 10px;border-radius:8px;white-space:nowrap}
 .try{font-size:14px;color:var(--mute);white-space:nowrap}
 .usd{font-size:16px;font-weight:700;white-space:nowrap;margin-top:2px}
-.calc{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.calc{font-size:13px;color:var(--mute)}
+.pclink{color:var(--yel);font-weight:600;font-size:15px;text-decoration:none}
+.pclink:hover{text-decoration:underline}
 .badge{font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
 .b-sold{background:rgb(232 68 42/.14);color:#ff9a87;border-color:rgb(232 68 42/.4)}
 .empty{padding:40px 0;color:var(--mute);text-align:center}
@@ -103,7 +105,7 @@ dialog::backdrop{background:rgb(4 5 20/.75)}
 .dt dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:6px 0;font-size:15px}
 .dt dt{color:var(--mute)}
 .dt dd{margin:0}
-.big{font-size:36px;font-weight:800;color:var(--yel)}
+.big{font-size:28px;font-weight:800;color:var(--yel)}
 .x{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgb(0 0 0/.55);color:#fff;font-size:22px;cursor:pointer}
 .note{font-size:14px;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--mute)}
@@ -222,7 +224,7 @@ ${spark(148,52,11)}${spark(58,62,6)}${spark(152,80,5)}`;
 const ICON={wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>',
 ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'};
 
-function waLink(it){const t=it?`Merhaba! Bahodex'te "${it.name} – ${it.set}${it.no?" #"+it.no:""} (${it.grade})" ile ilgileniyorum. Fiyat: ${fT(tl(it))} (${fU(usd(it))}). Hâlâ mevcut mu?`:"Merhaba! Bahodex koleksiyonunu gördüm, bir kart hakkında yazmak istiyorum.";return `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}`}
+function waLink(it){const t=it?`Merhaba! Bahodex'te "${it.name} – ${it.set}${it.no?" #"+it.no:""} (${it.grade})" ile ilgileniyorum. Güncel fiyatı nedir?`:"Merhaba! Bahodex koleksiyonunu gördüm, bir kart hakkında yazmak istiyorum.";return `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}`}
 const igDM=()=>`https://ig.me/m/${CFG.instagram}`;
 const igProfile=()=>`https://www.instagram.com/${CFG.instagram}/`;
 
@@ -236,6 +238,7 @@ const raw=it=>it.img?`<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="l
 const GD={10:"GEM MT",9:"MINT",8:"NM-MT",7:"NM",6:"EX-MT",5:"EX"};
 const pic=it=>{if(it.cat!=="psa")return raw(it);const g=parseFloat(it.grade.replace(/[^\d.]/g,""));
   return `<div class="slab"><div class="lbl" lang="en"><div class="lf"><em>PSA</em><div class="l2"><small>${GD[Math.floor(g)]||""}</small><b>${g}</b></div></div></div><div class="win">${raw(it)}</div></div>`};
+const pcURL=it=>"https://www.pricecharting.com/search-products?type=prices&q="+encodeURIComponent([it.name.replace(/\(.*?\)/g,""),it.set,it.no.split("/")[0]].filter(Boolean).join(" "));
 const LNAME={EN:"İngilizce",JP:"Japonca",CN:"Çince"};
 const langB=it=>"";
 const chips=it=>`<div class="chips">${it.cat==="psa"?`<span class="chip c-psa">${esc(it.grade)}</span>`:it.cat==="raw"?`<span class="chip">Raw</span>`:`<span class="chip">Sealed</span>`}<span class="chip">${LNAME[it.lang]}</span></div>`;
@@ -247,15 +250,15 @@ function render(){
   $("grid").innerHTML=list.length?list.map(it=>`<article class="it" tabindex="0" data-id="${esc(it.id)}" data-cat="${it.cat}" style="--c:${esc(it.c)}">
     <div class="pic">${pic(it)}${langB(it)}${qtyB(it)}</div>
     <div class="meta"><div class="nm">${esc(it.name)}</div>${chips(it)}<div class="st">${esc(it.set)}${it.no?" · #"+esc(it.no):""}</div>
-    <div class="row"><span class="tag">${fT(tl(it))}</span>${it.status==="satildi"?`<span class="badge b-sold">Satıldı</span>`:""}</div>
-    <div class="usd">${fU(usd(it))}</div><div class="calc">Piyasa ${fU2(it.pc)} × ${CFG.markup.toLocaleString("tr-TR")}</div></div></article>`).join(""):`<p class="empty">Bu kategoride şu an ürün yok.</p>`;
+    <div class="row"><span class="tag">PC × ${CFG.markup.toLocaleString("tr-TR")}</span>${it.status==="satildi"?`<span class="badge b-sold">Satıldı</span>`:""}</div>
+    <div class="calc">Güncel fiyat için yaz</div></div></article>`).join(""):`<p class="empty">Bu kategoride şu an ürün yok.</p>`;
 }
 function header(){
   const n=k=>ITEMS.filter(i=>i.cat===k).reduce((s,i)=>s+i.qty,0);
   $("stats").innerHTML=`<div><b>${n("psa")}</b><span>PSA slab</span></div><div><b>${n("raw")}</b><span>Raw kart</span></div><div><b>${n("sealed")}</b><span>Sealed</span></div><div><b>${ITEMS.filter(i=>i.status!=="satildi").length}</b><span>Satılık</span></div>`;
   $("cta").innerHTML=`<a class="btn wa" href="${waLink()}" target="_blank" rel="noopener">${ICON.wa}WhatsApp</a><a class="btn ig" href="${igProfile()}" target="_blank" rel="noopener">${ICON.ig}@${esc(CFG.instagram)}</a>`;
   const d=UPDATED?new Date(UPDATED).toLocaleDateString("tr-TR"):"";
-  $("pnote").textContent=`Fiyatlar her gün otomatik güncellenir${d?" (son güncelleme: "+d+")":""}. TL fiyatları 1 $ = ${RATE.toLocaleString("tr-TR")} ₺ kuruyla hesaplanmıştır. Fiyat pazarlığa açıktır.`;
+  $("pnote").textContent=`Fiyatlar PriceCharting değeri × ${CFG.markup.toLocaleString("tr-TR")} olarak belirlenir. Güncel ve kesin fiyat için WhatsApp veya Instagram'dan yaz.`;
   $("foot").textContent=`© ${new Date().getFullYear()} ${CFG.name} · Pokémon TCG Türkiye`;
   $("iglink").href=igProfile();$("iglink").textContent="Instagram: @"+CFG.instagram;
 }
@@ -266,7 +269,7 @@ function open(id){
     <span class="badge ${ST[it.status][1]}" style="align-self:flex-start">${ST[it.status][0]}</span>
     <h2>${esc(it.name)}</h2>
     <dl><dt>Set</dt><dd>${esc(it.set)}</dd>${it.no?`<dt>No.</dt><dd>${esc(it.no)}</dd>`:""}<dt>Durum</dt><dd>${esc(it.grade)}</dd>${it.variance?`<dt>Versiyon</dt><dd>${esc(it.variance)}</dd>`:""}<dt>Dil</dt><dd>${{EN:"İngilizce",JP:"Japonca",CN:"Çince"}[it.lang]}</dd>${it.qty>1?`<dt>Adet</dt><dd>${it.qty}</dd>`:""}</dl>
-    <div><span class="big">${fT(tl(it))}</span>${it.qty>1?` <span class="try">/ adet</span>`:""}<div class="usd">${fU(usd(it))}</div><div class="calc">Piyasa değeri ${fU2(it.pc)} × ${CFG.markup.toLocaleString("tr-TR")}</div></div>
+    <div><span class="big">PriceCharting × ${CFG.markup.toLocaleString("tr-TR")}</span><div class="calc">Fiyat PriceCharting değerinin ${CFG.markup.toLocaleString("tr-TR")} katıdır. Güncel ve kesin fiyat için WhatsApp veya Instagram'dan yaz.</div><a class="pclink" href="${pcURL(it)}" target="_blank" rel="noopener">PriceCharting'te değerine bak ↗</a></div>
     ${it.status==="satildi"?`<p class="note">Bu ürün satıldı. Benzerleri için yazabilirsin.</p>`:""}
     <a class="btn wa" href="${waLink(it)}" target="_blank" rel="noopener">${ICON.wa}WhatsApp</a>
     <a class="btn ig2" href="${igDM()}" target="_blank" rel="noopener">${ICON.ig}Instagram DM</a>

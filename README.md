@@ -9,10 +9,9 @@ Showcase-Seite für die Sammlung (PSA Slabs, Raw-Karten, Sealed) unter **https:/
 
 Jeden Morgen um 07:00 (Türkei) aktualisiert derselbe Job die Preise automatisch.
 
-### Welcher Preis wird angezeigt? (immer × 1,4)
-- **Raw-Karten und Sealed:** TCGplayer-Marktpreis von tcgcsv.com, täglich.
-- **PSA-Slabs:** Marktpreis aus dem Collectr-Export (wird aktuell, wenn du neu exportierst).
-- **Eigener Preis:** In Collectr „Price Override" setzen, dann gilt dieser Preis.
+### Preise
+Die Seite zeigt keine festen Preise, sondern „PC × 1,4" (PriceCharting-Wert × 1,4) und einen Link zur PriceCharting-Suche pro Artikel. Den genauen Preis nennst du auf Anfrage per WhatsApp/Instagram.
+Der tägliche Job läuft weiter, damit neue Artikel automatisch Bilder bekommen.
 
 ### Steuern über die Notiz in Collectr
 - Notiz `sold` oder `satıldı` → Artikel wird als „Satıldı" angezeigt.
