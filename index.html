@@ -184,7 +184,7 @@ function build(rows,map,prices){
     if(tp){const v=r.Variance||"";tcg=tp[v]??tp.Normal??tp.Holofoil??Object.values(tp)[0]??null}
     const ov=num(r["Price Override"]),col=num(r["Market Price"]);
     const pc=ov>0?ov:(psa?col:(tcg??col));
-    let id=slug(`${name}-${no}-${psa?grade.match(/[\d.]+/)?.[0]:cat}`);if(seen[id])id+="-"+(++seen[id]);else seen[id]=1;
+    let id=slug(`${name}-${no}-${psa?parseFloat(grade.replace(/[^\d.]/g,"")):cat}`);if(seen[id])id+="-"+(++seen[id]);else seen[id]=1;
     return {id,cat,lang,qty:parseInt(r.Quantity)||1,
       name:name.replace(/\s*\((JP|CN|EN)\)/g,"").trim(),set,no,
       grade:psa?"PSA "+parseFloat(grade.replace(/[^\d.]/g,"")):(cat==="raw"?"Raw · "+(r["Card Condition"]||"Near Mint"):"Sealed"),
