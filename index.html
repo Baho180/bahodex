@@ -72,6 +72,10 @@ body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .tab[aria-pressed=true]{background:var(--yel);color:#14183a;border-color:var(--yel);font-weight:700}
 .tab small{opacity:.65;margin-left:5px}
 main{padding-block:26px 48px}
+.sec+.sec{margin-top:44px}
+.sh{display:flex;align-items:baseline;gap:10px;margin:0 0 16px;font-size:28px;font-weight:900;letter-spacing:-.01em;color:var(--yel);padding-bottom:10px;border-bottom:2px solid var(--line)}
+.sh small{font-size:15px;font-weight:600;color:var(--mute)}
+.sec{scroll-margin-top:80px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .it{background:var(--panel);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;border:1px solid var(--line);transition:transform .15s,border-color .15s}
 .it:hover{transform:translateY(-3px);border-color:var(--yel)}
@@ -130,7 +134,7 @@ footer .in{display:flex;justify-content:space-between;align-items:center;gap:16p
 footer a{color:var(--yel)}
 @media(max-width:820px){header .in{grid-template-columns:auto minmax(0,1fr)}.cta{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.cta .btn{flex:1}.cta .so{flex-basis:100%}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.logo{width:76px;height:76px}header .in{gap:12px 16px;grid-template-columns:auto minmax(0,1fr);align-items:center}header .txt{display:contents}header h1{grid-column:2;grid-row:1;font-size:44px}.sub,.sub2,.stats{grid-column:1/-1;margin:0}.sub{font-size:16px}.stats{justify-content:space-between;gap:10px}.stats b{font-size:20px}.stats span{font-size:13px}.tab{padding:8px 12px;font-size:14px}.tab small{display:none}.tabs{gap:6px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pic{padding:16px 12px}.lf{padding:3px 5px}.lf em{font-size:15px}.l2 small{font-size:7px}.l2 b{font-size:14px}.slab{border-radius:8px}.lang,.qty{bottom:8px}.lang{left:8px}.qty{right:8px}.meta{padding:10px}.nm{font-size:15px}.tag{font-size:15px;padding:3px 7px}.pcb{font-size:11px;padding:3px 6px}.usd{font-size:14px}.calc{font-size:11px}.dg{grid-template-columns:minmax(0,1fr)}.dg .pic{min-height:300px}}
+@media(max-width:600px){.sh{font-size:22px}.sec+.sec{margin-top:32px}.logo{width:76px;height:76px}header .in{gap:12px 16px;grid-template-columns:auto minmax(0,1fr);align-items:center}header .txt{display:contents}header h1{grid-column:2;grid-row:1;font-size:44px}.sub,.sub2,.stats{grid-column:1/-1;margin:0}.sub{font-size:16px}.stats{justify-content:space-between;gap:10px}.stats b{font-size:20px}.stats span{font-size:13px}.tab{padding:8px 12px;font-size:14px}.tab small{display:none}.tabs{gap:6px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pic{padding:16px 12px}.lf{padding:3px 5px}.lf em{font-size:15px}.l2 small{font-size:7px}.l2 b{font-size:14px}.slab{border-radius:8px}.lang,.qty{bottom:8px}.lang{left:8px}.qty{right:8px}.meta{padding:10px}.nm{font-size:15px}.tag{font-size:15px;padding:3px 7px}.pcb{font-size:11px;padding:3px 6px}.usd{font-size:14px}.calc{font-size:11px}.dg{grid-template-columns:minmax(0,1fr)}.dg .pic{min-height:300px}}
 @media(prefers-reduced-motion:reduce){.it{transition:none}}
 </style>
 </head>
@@ -153,7 +157,7 @@ footer a{color:var(--yel)}
 <div class="bar g"><div class="in"><div class="tabs" id="tabs" role="toolbar" aria-label="Kategori"></div></div></div>
 
 <main class="g"><div class="in">
-  <div class="grid" id="grid"></div>
+  <div id="grid"></div>
   <p class="note" id="pnote" style="margin-top:22px"></p>
 </div></main>
 
@@ -177,7 +181,7 @@ const CFG = {
 
 const L={
 tr:{loc:"tr-TR",sub:"Pokémon TCG Türkiye · Collector",sub2:"Koleksiyon, slab'ler, 🇯🇵 ve 🇬🇧 kartlar. Satın almak için yaz.",catL:"Kategori",
- cats:{all:"Tümü",psa:"PSA Slab",raw:"Raw Kart",sealed:"Sealed"},stats:{psa:"PSA slab",raw:"Raw kart",sealed:"Sealed",sale:"Satılık"},
+ cats:{all:"Tümü",psa:"PSA Slab",sealed:"Sealed",raw:"Raw Kart"},sec:{psa:"PSA Slab'ler",sealed:"Sealed Ürünler",raw:"Raw Kartlar"},stats:{psa:"PSA slab",raw:"Raw kart",sealed:"Sealed",sale:"Satılık"},
  st:{satilik:"Satılık",satildi:"Satıldı"},lang:{EN:"İngilizce",JP:"Japonca",CN:"Çince"},
  ask:"Güncel fiyat için yaz",empty:"Bu kategoride şu an ürün yok.",loading:"Yükleniyor…",close:"Kapat",
  pnote:m=>`Fiyatlar PriceCharting değeri × ${m} olarak belirlenir. Güncel ve kesin fiyat için WhatsApp veya Instagram'dan yaz.`,
@@ -190,7 +194,7 @@ tr:{loc:"tr-TR",sub:"Pokémon TCG Türkiye · Collector",sub2:"Koleksiyon, slab'
  f:{item:"Ürün",itemPh:"Örn. Evolving Skies ETB veya Umbreon VMAX PSA 10",type:"Tür",types:["PSA slab","Raw kart","Sealed (ETB, booster box …)","Diğer"],lang:"Dil",langs:["Farketmez","İngilizce","Japonca","Çince"],note:"Not (grade, bütçe, adet …)",opt:"İsteğe bağlı",name:"Adın",send:"WhatsApp ile gönder"},
  soMsg:"Merhaba! Bahodex üzerinden özel sipariş vermek istiyorum.",m:{item:"Ürün",type:"Tür",lang:"Dil",note:"Not",name:"İsim"}},
 en:{loc:"en-US",sub:"Pokémon TCG Türkiye · Collector",sub2:"Collection, slabs, 🇯🇵 and 🇬🇧 cards. Message me to buy.",catL:"Category",
- cats:{all:"All",psa:"PSA Slab",raw:"Raw Card",sealed:"Sealed"},stats:{psa:"PSA slabs",raw:"Raw cards",sealed:"Sealed",sale:"For sale"},
+ cats:{all:"All",psa:"PSA Slab",sealed:"Sealed",raw:"Raw Card"},sec:{psa:"PSA Slabs",sealed:"Sealed Products",raw:"Raw Cards"},stats:{psa:"PSA slabs",raw:"Raw cards",sealed:"Sealed",sale:"For sale"},
  st:{satilik:"For sale",satildi:"Sold"},lang:{EN:"English",JP:"Japanese",CN:"Chinese"},
  ask:"Message me for the current price",empty:"No items in this category right now.",loading:"Loading…",close:"Close",
  pnote:m=>`Prices are the PriceCharting value × ${m}. Message me on WhatsApp or Instagram for the current, exact price.`,
@@ -203,7 +207,7 @@ en:{loc:"en-US",sub:"Pokémon TCG Türkiye · Collector",sub2:"Collection, slabs
  f:{item:"Product",itemPh:"E.g. Evolving Skies ETB or Umbreon VMAX PSA 10",type:"Type",types:["PSA slab","Raw card","Sealed (ETB, booster box …)","Other"],lang:"Language",langs:["Any","English","Japanese","Chinese"],note:"Note (grade, budget, quantity …)",opt:"Optional",name:"Your name",send:"Send via WhatsApp"},
  soMsg:"Hi! I'd like to place a special order via Bahodex.",m:{item:"Product",type:"Type",lang:"Language",note:"Note",name:"Name"}},
 de:{loc:"de-DE",sub:"Pokémon TCG Türkiye · Collector",sub2:"Sammlung, Slabs, 🇯🇵 und 🇬🇧 Karten. Schreib mir, um zu kaufen.",catL:"Kategorie",
- cats:{all:"Alle",psa:"PSA Slab",raw:"Raw Karte",sealed:"Sealed"},stats:{psa:"PSA Slabs",raw:"Raw Karten",sealed:"Sealed",sale:"Verfügbar"},
+ cats:{all:"Alle",psa:"PSA Slab",sealed:"Sealed",raw:"Raw Karte"},sec:{psa:"PSA Slabs",sealed:"Sealed-Produkte",raw:"Raw Karten"},stats:{psa:"PSA Slabs",raw:"Raw Karten",sealed:"Sealed",sale:"Verfügbar"},
  st:{satilik:"Verfügbar",satildi:"Verkauft"},lang:{EN:"Englisch",JP:"Japanisch",CN:"Chinesisch"},
  ask:"Für den aktuellen Preis schreiben",empty:"In dieser Kategorie gibt es gerade nichts.",loading:"Wird geladen…",close:"Schließen",
  pnote:m=>`Preise = PriceCharting-Wert × ${m}. Den aktuellen, genauen Preis bekommst du per WhatsApp oder Instagram.`,
@@ -308,17 +312,19 @@ const qtyB=it=>"";
 function render(){
   const list=ITEMS.filter(i=>S.cat==="all"||i.cat===S.cat);
   $("tabs").innerHTML=Object.entries(T().cats).map(([k,l])=>`<button class="tab" data-k="${k}" aria-pressed="${S.cat===k}">${l}<small>${k==="all"?ITEMS.length:ITEMS.filter(i=>i.cat===k).length}</small></button>`).join("");
-  $("grid").innerHTML=list.length?list.map(it=>`<article class="it" tabindex="0" data-id="${esc(it.id)}" data-cat="${it.cat}" style="--c:${esc(it.c)}">
+  const card=it=>`<article class="it" tabindex="0" data-id="${esc(it.id)}" data-cat="${it.cat}" style="--c:${esc(it.c)}">
     <div class="pic">${pic(it)}${langB(it)}${qtyB(it)}</div>
     <div class="meta"><div class="nm">${esc(it.name)}</div>${chips(it)}<div class="st">${esc(it.set)}${it.no?" · #"+esc(it.no):""}</div>
     <div class="row"><span class="tag">PC × ${MK()}</span><a class="pcb" href="${pcURL(it)}" target="_blank" rel="noopener">PriceCharting ↗</a>${it.status==="satildi"?`<span class="badge b-sold">${T().st.satildi}</span>`:""}</div>
-    <div class="calc">${T().ask}</div></div></article>`).join(""):`<p class="empty">${T().empty}</p>`;
+    <div class="calc">${T().ask}</div></div></article>`;
+  const secs=["psa","sealed","raw"].filter(k=>S.cat==="all"||S.cat===k).map(k=>[k,list.filter(i=>i.cat===k)]).filter(([k,a])=>a.length);
+  $("grid").innerHTML=secs.length?secs.map(([k,a])=>`<section class="sec" id="s-${k}"><h2 class="sh">${T().sec[k]}<small>${a.length}</small></h2><div class="grid">${a.map(card).join("")}</div></section>`).join(""):`<p class="empty">${T().empty}</p>`;
 }
 function header(){
   const n=k=>ITEMS.filter(i=>i.cat===k).length;
   const t=T();document.documentElement.lang=LG;$("sub").textContent=t.sub;$("sub2").textContent=t.sub2;$("tabs").setAttribute("aria-label",t.catL);
   $("lsw").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===LG));
-  $("stats").innerHTML=`<div><b>${n("psa")}</b><span>${t.stats.psa}</span></div><div><b>${n("raw")}</b><span>${t.stats.raw}</span></div><div><b>${n("sealed")}</b><span>${t.stats.sealed}</span></div><div><b>${ITEMS.filter(i=>i.status!=="satildi").length}</b><span>${t.stats.sale}</span></div>`;
+  $("stats").innerHTML=`<div><b>${n("psa")}</b><span>${t.stats.psa}</span></div><div><b>${n("sealed")}</b><span>${t.stats.sealed}</span></div><div><b>${n("raw")}</b><span>${t.stats.raw}</span></div><div><b>${ITEMS.filter(i=>i.status!=="satildi").length}</b><span>${t.stats.sale}</span></div>`;
   $("cta").innerHTML=`<a class="btn so" href="#ozel-siparis">${ICON.box}${t.so}</a><a class="btn wa" href="${waLink()}" target="_blank" rel="noopener">${ICON.wa}WhatsApp</a><a class="btn ig" href="${igProfile()}" target="_blank" rel="noopener">${ICON.ig}@${esc(CFG.instagram)}</a>`;
   $("pnote").textContent=t.pnote(MK());
   $("foot").textContent=`© ${new Date().getFullYear()} ${CFG.name} · Pokémon TCG Türkiye`;
