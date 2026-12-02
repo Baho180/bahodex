@@ -38,6 +38,7 @@ h1{font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-.02em;margin:0;f
 .sub{margin:6px 0 0;font-size:18px;font-weight:500}
 .sub2{margin:4px 0 0;color:var(--mute);font-size:15px}
 .stats{display:flex;gap:24px;margin-top:16px;flex-wrap:wrap}
+.stats>div{text-align:center}
 .stats b{display:block;font-size:24px;font-weight:800;line-height:1.1}
 .stats span{font-size:14px;color:var(--mute)}
 .cta{display:flex;flex-direction:column;gap:10px}
@@ -197,7 +198,7 @@ function render(){
 function header(){
   const n=k=>ITEMS.filter(i=>i.cat===k).length;
   $("stats").innerHTML=`<div><b>${n("psa")}</b><span>PSA slab</span></div><div><b>${n("raw")}</b><span>Raw kart</span></div><div><b>${n("sealed")}</b><span>Sealed</span></div><div><b>${ITEMS.filter(i=>i.status!=="satildi").length}</b><span>Satılık</span></div>`;
-  $("cta").innerHTML=`<a class="btn wa" href="${waLink()}" target="_blank" rel="noopener">${ICON.wa}WhatsApp'tan yaz</a><a class="btn ig" href="${igProfile()}" target="_blank" rel="noopener">${ICON.ig}@${esc(CFG.instagram)}</a>`;
+  $("cta").innerHTML=`<a class="btn wa" href="${waLink()}" target="_blank" rel="noopener">${ICON.wa}WhatsApp</a><a class="btn ig" href="${igProfile()}" target="_blank" rel="noopener">${ICON.ig}@${esc(CFG.instagram)}</a>`;
   $("pnote").textContent=`Fiyatlar ${new Date(CFG.updated).toLocaleDateString("tr-TR")} tarihli. TL fiyatları 1 $ = ${CFG.usdTry} ₺ kuruyla hesaplanmıştır. Fiyat pazarlığa açıktır.`;
   $("foot").textContent=`© ${new Date().getFullYear()} ${CFG.name} · Pokémon TCG Türkiye`;
   $("iglink").href=igProfile();$("iglink").textContent="Instagram: @"+CFG.instagram;
@@ -211,7 +212,7 @@ function open(id){
     <dl><dt>Set</dt><dd>${esc(it.set)}</dd><dt>No.</dt><dd>${esc(it.no)}</dd><dt>Durum</dt><dd>${esc(it.grade)}</dd><dt>Kategori</dt><dd>${CATS.find(c=>c[0]===it.cat)[1]}</dd></dl>
     <div><span class="big">${fU(usd(it))}</span><div class="try">≈ ${fT(tl(it))}</div></div>
     ${it.status==="satildi"?`<p class="note">Bu ürün satıldı. Benzerleri için yazabilirsin.</p>`:""}
-    <a class="btn wa" href="${waLink(it)}" target="_blank" rel="noopener">${ICON.wa}WhatsApp'tan sor</a>
+    <a class="btn wa" href="${waLink(it)}" target="_blank" rel="noopener">${ICON.wa}WhatsApp</a>
     <a class="btn ig2" href="${igDM()}" target="_blank" rel="noopener">${ICON.ig}Instagram DM</a>
   </div><button class="x" aria-label="Kapat">×</button></div>`;
   d.querySelector(".x").onclick=()=>d.close();
