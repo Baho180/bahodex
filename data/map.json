@@ -1,35 +1,163 @@
 {
-  "25th Anniversary Promo (JP)|Umbreon Star (JP)|012/025": {"pid": 594630, "cat": 85, "gid": 23847},
-  "30th Celebration|30th Celebration Elite Trainer Box|": {"pid": 704143, "cat": 3, "gid": 24722},
-  "Ascended Heroes|Ascended Heroes Elite Trainer Box|": {"pid": 668496, "cat": 3, "gid": 24541},
-  "Ascended Heroes|Pikachu ex|276/217": {"pid": 676088, "cat": 3, "gid": 24541},
-  "Champion's Path|Champion's Path Elite Trainer Box|": {"pid": 218791, "cat": 3, "gid": 2685},
-  "Dark Phantasma|Gengar (JP)|074/071": {"pid": 570737, "cat": 85, "gid": 23640},
-  "Destined Rivals|Destined Rivals Booster Box|": {"pid": 624679, "cat": 3, "gid": 24269},
-  "Destined Rivals|Destined Rivals Elite Trainer Box|": {"pid": 624676, "cat": 3, "gid": 24269},
-  "Fossil|Gengar|5": {"pid": 106521, "cat": 3, "gid": 630},
-  "Gem Pack|Captain Pikachu (Horizons Full Art) (CN)|0709/09": {"pid": null},
-  "Gem Pack Vol. 3|Gengar (Full Art) (CN)|0307/07": {"pid": null},
-  "Glory of Team Rocket|Team Rocket's Mewtwo ex|125/098": {"pid": 629066, "cat": 85, "gid": 24310},
-  "Glory of Team Rocket|Team Rocket's Nidoking ex|126/098": {"pid": 629067, "cat": 85, "gid": 24310},
-  "Inferno X|Mega Charizard X ex|110/080": {"pid": 655886, "cat": 85, "gid": 24459},
-  "McDonald's Promo (2025)|Pikachu|020/M-P": {"pid": 649586, "cat": 85, "gid": 24423},
-  "Mega Brave|Bulbasaur|064/063": {"pid": 647173, "cat": 85, "gid": 24399},
-  "Mega Brave|Ivysaur|065/063": {"pid": 647174, "cat": 85, "gid": 24399},
-  "Mega Brave|Mega Lucario ex|088/063": {"pid": 647197, "cat": 85, "gid": 24399},
-  "Mega Brave|Mega Venusaur|087/063": {"pid": 647196, "cat": 85, "gid": 24399},
-  "MEGA Dream ex|Mega Charizard X ex|223/193": {"pid": 665894, "cat": 85, "gid": 24499},
-  "MEGA Dream ex|Mega Dragonite ex|246/193": {"pid": 665917, "cat": 85, "gid": 24499},
-  "MEGA Dream ex|Mega Gengar ex|240/193": {"pid": 665911, "cat": 85, "gid": 24499},
-  "MEGA Dream ex|Team Rocket's Mewtwo ex|237/193": {"pid": 665908, "cat": 85, "gid": 24499},
-  "Pokemon 151|Charizard ex (JP)|201/165": {"pid": 566544, "cat": 85, "gid": 23599},
-  "Pokemon 151|Charmander (JP)|168/165": {"pid": 566513, "cat": 85, "gid": 23599},
-  "Scarlet & Violet Promo JP|Detective Pikachu (JP)|098/SV-P": {"pid": 587856, "cat": 85, "gid": 23779},
-  "Scarlet & Violet Promo JP|Pikachu|242": {"pid": 628274, "cat": 85, "gid": 23779},
-  "SV: 151|151 Elite Trainer Box|": {"pid": 503313, "cat": 3, "gid": 23237},
-  "Sword & Shield Promos (JP)|Pikachu Kanazawa Promo (JP)|144/S-P": {"pid": 597343, "cat": 85, "gid": 23876},
-  "Tag Team GX All Stars|Mewtwo & Mew GX (JP)|052/173": {"pid": 572706, "cat": 85, "gid": 23709},
-  "Terastal Festival ex|Umbreon ex (JP)|217/187": {"pid": 602681, "cat": 85, "gid": 23909},
-  "VMAX Climax|Charizard (JP)|187/184": {"pid": 571439, "cat": 85, "gid": 23644},
-  "VSTAR Universe|Mewtwo VSTAR (JP)|221/172": {"pid": 571759, "cat": 85, "gid": 23645}
+  "25th Anniversary Promo (JP)|Umbreon Star (JP)|012/025": {
+    "pid": 594630,
+    "cat": 85,
+    "gid": 23847
+  },
+  "30th Celebration|30th Celebration Elite Trainer Box|": {
+    "pid": 704143,
+    "cat": 3,
+    "gid": 24722
+  },
+  "Ascended Heroes|Ascended Heroes Elite Trainer Box|": {
+    "pid": 668496,
+    "cat": 3,
+    "gid": 24541
+  },
+  "Ascended Heroes|Pikachu ex|276/217": {
+    "pid": 676088,
+    "cat": 3,
+    "gid": 24541
+  },
+  "Champion's Path|Champion's Path Elite Trainer Box|": {
+    "pid": 218791,
+    "cat": 3,
+    "gid": 2685
+  },
+  "Dark Phantasma|Gengar (JP)|074/071": {
+    "pid": 570737,
+    "cat": 85,
+    "gid": 23640
+  },
+  "Destined Rivals|Destined Rivals Booster Box|": {
+    "pid": 624679,
+    "cat": 3,
+    "gid": 24269
+  },
+  "Destined Rivals|Destined Rivals Elite Trainer Box|": {
+    "pid": 624676,
+    "cat": 3,
+    "gid": 24269
+  },
+  "Fossil|Gengar|5": {
+    "pid": 106521,
+    "cat": 3,
+    "gid": 630
+  },
+  "Gem Pack|Captain Pikachu (Horizons Full Art) (CN)|0709/09": {
+    "pid": null
+  },
+  "Gem Pack Vol. 3|Gengar (Full Art) (CN)|0307/07": {
+    "pid": null
+  },
+  "Glory of Team Rocket|Team Rocket's Mewtwo ex|125/098": {
+    "pid": 629066,
+    "cat": 85,
+    "gid": 24310
+  },
+  "Glory of Team Rocket|Team Rocket's Nidoking ex|126/098": {
+    "pid": 629067,
+    "cat": 85,
+    "gid": 24310
+  },
+  "Inferno X|Mega Charizard X ex|110/080": {
+    "pid": 655886,
+    "cat": 85,
+    "gid": 24459
+  },
+  "McDonald's Promo (2025)|Pikachu|020/M-P": {
+    "pid": 649586,
+    "cat": 85,
+    "gid": 24423
+  },
+  "Mega Brave|Bulbasaur|064/063": {
+    "pid": 647173,
+    "cat": 85,
+    "gid": 24399
+  },
+  "Mega Brave|Ivysaur|065/063": {
+    "pid": 647174,
+    "cat": 85,
+    "gid": 24399
+  },
+  "Mega Brave|Mega Lucario ex|088/063": {
+    "pid": 647197,
+    "cat": 85,
+    "gid": 24399
+  },
+  "Mega Brave|Mega Venusaur|087/063": {
+    "pid": 647196,
+    "cat": 85,
+    "gid": 24399
+  },
+  "MEGA Dream ex|Mega Charizard X ex|223/193": {
+    "pid": 665894,
+    "cat": 85,
+    "gid": 24499
+  },
+  "MEGA Dream ex|Mega Dragonite ex|246/193": {
+    "pid": 665917,
+    "cat": 85,
+    "gid": 24499
+  },
+  "MEGA Dream ex|Mega Gengar ex|240/193": {
+    "pid": 665911,
+    "cat": 85,
+    "gid": 24499
+  },
+  "MEGA Dream ex|Team Rocket's Mewtwo ex|237/193": {
+    "pid": 665908,
+    "cat": 85,
+    "gid": 24499
+  },
+  "Pokemon 151|Charizard ex (JP)|201/165": {
+    "pid": 566544,
+    "cat": 85,
+    "gid": 23599
+  },
+  "Pokemon 151|Charmander (JP)|168/165": {
+    "pid": 566513,
+    "cat": 85,
+    "gid": 23599
+  },
+  "Scarlet & Violet Promo JP|Detective Pikachu (JP)|098/SV-P": {
+    "pid": 587856,
+    "cat": 85,
+    "gid": 23779
+  },
+  "Scarlet & Violet Promo JP|Pikachu|242": {
+    "pid": 628274,
+    "cat": 85,
+    "gid": 23779
+  },
+  "SV: 151|151 Elite Trainer Box|": {
+    "pid": 503313,
+    "cat": 3,
+    "gid": 23237
+  },
+  "Sword & Shield Promos (JP)|Pikachu Kanazawa Promo (JP)|144/S-P": {
+    "pid": 597343,
+    "cat": 85,
+    "gid": 23876
+  },
+  "Tag Team GX All Stars|Mewtwo & Mew GX (JP)|052/173": {
+    "pid": 572706,
+    "cat": 85,
+    "gid": 23709
+  },
+  "Terastal Festival ex|Umbreon ex (JP)|217/187": {
+    "pid": 602681,
+    "cat": 85,
+    "gid": 23909
+  },
+  "VMAX Climax|Charizard (JP)|187/184": {
+    "pid": 571439,
+    "cat": 85,
+    "gid": 23644
+  },
+  "VSTAR Universe|Mewtwo VSTAR (JP)|221/172": {
+    "pid": 571759,
+    "cat": 85,
+    "gid": 23645
+  }
 }
