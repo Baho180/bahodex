@@ -246,7 +246,7 @@ const pcURL=it=>"https://www.pricecharting.com/search-products?type=prices&q="+e
 const LNAME={EN:"İngilizce",JP:"Japonca",CN:"Çince"};
 const langB=it=>"";
 const chips=it=>`<div class="chips">${it.cat==="psa"?`<span class="chip c-psa">${esc(it.grade)}</span>`:it.cat==="raw"?`<span class="chip">Raw</span>`:`<span class="chip">Sealed</span>`}<span class="chip">${LNAME[it.lang]}</span></div>`;
-const qtyB=it=>it.qty>1?`<span class="qty">${it.qty} adet</span>`:"";
+const qtyB=it=>"";
 
 function render(){
   const list=ITEMS.filter(i=>S.cat==="all"||i.cat===S.cat);
@@ -258,7 +258,7 @@ function render(){
     <div class="calc">Güncel fiyat için yaz</div></div></article>`).join(""):`<p class="empty">Bu kategoride şu an ürün yok.</p>`;
 }
 function header(){
-  const n=k=>ITEMS.filter(i=>i.cat===k).reduce((s,i)=>s+i.qty,0);
+  const n=k=>ITEMS.filter(i=>i.cat===k).length;
   $("stats").innerHTML=`<div><b>${n("psa")}</b><span>PSA slab</span></div><div><b>${n("raw")}</b><span>Raw kart</span></div><div><b>${n("sealed")}</b><span>Sealed</span></div><div><b>${ITEMS.filter(i=>i.status!=="satildi").length}</b><span>Satılık</span></div>`;
   $("cta").innerHTML=`<a class="btn wa" href="${waLink()}" target="_blank" rel="noopener">${ICON.wa}WhatsApp</a><a class="btn ig" href="${igProfile()}" target="_blank" rel="noopener">${ICON.ig}@${esc(CFG.instagram)}</a>`;
   const d=UPDATED?new Date(UPDATED).toLocaleDateString("tr-TR"):"";
@@ -272,7 +272,7 @@ function open(id){
   d.innerHTML=`<div class="dg" data-cat="${it.cat}" style="--c:${esc(it.c)}"><div class="pic">${pic(it)}</div><div class="dt">
     <span class="badge ${ST[it.status][1]}" style="align-self:flex-start">${ST[it.status][0]}</span>
     <h2>${esc(it.name)}</h2>
-    <dl><dt>Set</dt><dd>${esc(it.set)}</dd>${it.no?`<dt>No.</dt><dd>${esc(it.no)}</dd>`:""}<dt>Durum</dt><dd>${esc(it.grade)}</dd>${it.variance?`<dt>Versiyon</dt><dd>${esc(it.variance)}</dd>`:""}<dt>Dil</dt><dd>${{EN:"İngilizce",JP:"Japonca",CN:"Çince"}[it.lang]}</dd>${it.qty>1?`<dt>Adet</dt><dd>${it.qty}</dd>`:""}</dl>
+    <dl><dt>Set</dt><dd>${esc(it.set)}</dd>${it.no?`<dt>No.</dt><dd>${esc(it.no)}</dd>`:""}<dt>Durum</dt><dd>${esc(it.grade)}</dd>${it.variance?`<dt>Versiyon</dt><dd>${esc(it.variance)}</dd>`:""}<dt>Dil</dt><dd>${{EN:"İngilizce",JP:"Japonca",CN:"Çince"}[it.lang]}</dd></dl>
     <div><span class="big">PriceCharting × ${CFG.markup.toLocaleString("tr-TR")}</span><div class="calc">Fiyat PriceCharting değerinin ${CFG.markup.toLocaleString("tr-TR")} katıdır. Güncel ve kesin fiyat için WhatsApp veya Instagram'dan yaz.</div></div>
     ${it.status==="satildi"?`<p class="note">Bu ürün satıldı. Benzerleri için yazabilirsin.</p>`:""}
     <a class="btn pc" href="${pcURL(it)}" target="_blank" rel="noopener">${ICON.pc}PriceCharting'te gör</a>
