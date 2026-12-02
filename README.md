@@ -17,7 +17,7 @@ Alles steht oben im `<script>` von `index.html`:
 |---|---|
 | `cat` | `psa`, `raw` oder `sealed` |
 | `pc` | PriceCharting-Preis in USD (angezeigt wird `pc × 1,4`) |
-| `status` | `satilik` (zu verkaufen), `takas` (Tausch), `satildi` (verkauft) |
+| `status` | `satilik` (zu verkaufen), `satildi` (verkauft) |
 | `img` | Foto im Ordner `img/` (optional) |
 | `added` | höhere Zahl = weiter vorne |
 

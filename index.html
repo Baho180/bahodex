@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bahodex</title>
-<meta name="description" content="Bahodex · Pokémon TCG Türkiye. PSA slab, raw kart ve sealed ürünler. Takas ve satış için WhatsApp veya Instagram'dan yaz.">
+<meta name="description" content="Bahodex · Pokémon TCG Türkiye. PSA slab, raw kart ve sealed ürünler. Satın almak için WhatsApp veya Instagram'dan yaz.">
 <meta property="og:title" content="Bahodex · Pokémon TCG Türkiye">
-<meta property="og:description" content="PSA slab, raw kart ve sealed ürünler. Fiyatları gör, takas veya satış için yaz.">
+<meta property="og:description" content="PSA slab, raw kart ve sealed ürünler. Fiyatları gör, satın almak için yaz.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bahodex.com/">
 <meta property="og:image:width" content="1200">
@@ -67,7 +67,6 @@ main{padding-block:26px 48px}
 .tag{background:var(--yel);color:#14183a;font-weight:800;font-size:18px;padding:3px 10px;border-radius:8px;white-space:nowrap}
 .try{font-size:14px;color:var(--mute);white-space:nowrap}
 .badge{font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);white-space:nowrap}
-.b-takas{background:rgb(74 163 240/.16);color:#8fc8ff;border-color:rgb(74 163 240/.4)}
 .b-sold{background:rgb(232 68 42/.14);color:#ff9a87;border-color:rgb(232 68 42/.4)}
 .empty{padding:40px 0;color:var(--mute);text-align:center}
 dialog{border:1px solid var(--line);border-radius:20px;padding:0;width:min(860px,calc(100vw - 24px));background:var(--panel);color:var(--ink)}
@@ -97,8 +96,8 @@ footer a{color:var(--yel)}
     <svg class="logo" id="logo" viewBox="0 0 200 200" role="img" aria-label="Bahodex logo"></svg>
     <div class="txt">
       <h1 id="title">Bahodex</h1>
-      <p class="sub">Pokémon TCG Türkiye · Collector &amp; Trader</p>
-      <p class="sub2">Koleksiyon, slab'ler, 🇯🇵 ve 🇬🇧 kartlar. Takas ve satış için yaz.</p>
+      <p class="sub">Pokémon TCG Türkiye · Collector</p>
+      <p class="sub2">Koleksiyon, slab'ler, 🇯🇵 ve 🇬🇧 kartlar. Satın almak için yaz.</p>
       <div class="stats" id="stats"></div>
     </div>
     <div class="cta" id="cta"></div>
@@ -128,25 +127,25 @@ const CFG = {
   updated: "2026-12-01"
 };
 // ====== SAMMLUNG (Beispieldaten) ======
-// cat: psa | raw | sealed · pc = PriceCharting-Preis in USD · status: satilik | takas | satildi · img = Foto-Datei (optional)
+// cat: psa | raw | sealed · pc = PriceCharting-Preis in USD · status: satilik | satildi · img = Foto-Datei (optional)
 const ITEMS = [
   {id:"charizard-base-psa8",cat:"psa",name:"Charizard",set:"Base Set Unlimited",no:"4/102",grade:"PSA 8",pc:1150,c:"#f08030",status:"satilik",added:12},
   {id:"umbreon-vmax-alt-psa10",cat:"psa",name:"Umbreon VMAX (Alt Art)",set:"Evolving Skies",no:"215/203",grade:"PSA 10",pc:1890,c:"#7a68b8",status:"satilik",added:11},
-  {id:"pikachu-illus-psa9",cat:"psa",name:"Pikachu Illustration Rare",set:"Scarlet & Violet 151",no:"173/165",grade:"PSA 9",pc:48,c:"#f8d030",status:"takas",added:10},
+  {id:"pikachu-illus-psa9",cat:"psa",name:"Pikachu Illustration Rare",set:"Scarlet & Violet 151",no:"173/165",grade:"PSA 9",pc:48,c:"#f8d030",status:"satilik",added:10},
   {id:"mew-ex-sir-psa10",cat:"psa",name:"Mew ex SIR",set:"Paldean Fates",no:"232/091",grade:"PSA 10",pc:265,c:"#f85888",status:"satilik",added:9},
   {id:"gengar-vmax-alt",cat:"raw",name:"Gengar VMAX (Alt Art)",set:"Fusion Strike",no:"271/264",grade:"Near Mint",pc:390,c:"#8a68c8",status:"satilik",added:8},
-  {id:"giratina-v-alt",cat:"raw",name:"Giratina V (Alt Art)",set:"Lost Origin",no:"186/196",grade:"Near Mint",pc:540,c:"#7a7aa8",status:"takas",added:7},
+  {id:"giratina-v-alt",cat:"raw",name:"Giratina V (Alt Art)",set:"Lost Origin",no:"186/196",grade:"Near Mint",pc:540,c:"#7a7aa8",status:"satilik",added:7},
   {id:"lugia-v-alt",cat:"raw",name:"Lugia V (Alt Art)",set:"Silver Tempest",no:"186/195",grade:"Near Mint",pc:205,c:"#9ab0d8",status:"satilik",added:6},
   {id:"rayquaza-vmax-alt",cat:"raw",name:"Rayquaza VMAX (Alt Art)",set:"Evolving Skies",no:"218/203",grade:"Lightly Played",pc:430,c:"#3a9a5a",status:"satildi",added:5},
   {id:"es-bb",cat:"sealed",name:"Evolving Skies Booster Box",set:"Sword & Shield",no:"36 booster",grade:"Sealed",pc:1050,c:"#2f6fb3",status:"satilik",added:4},
   {id:"151-upc",cat:"sealed",name:"151 Ultra Premium Collection",set:"Scarlet & Violet 151",no:"UPC",grade:"Sealed",pc:155,c:"#e3350d",status:"satilik",added:3},
-  {id:"pe-etb",cat:"sealed",name:"Prismatic Evolutions ETB",set:"Scarlet & Violet",no:"Elite Trainer Box",grade:"Sealed",pc:110,c:"#b48be0",status:"takas",added:2},
+  {id:"pe-etb",cat:"sealed",name:"Prismatic Evolutions ETB",set:"Scarlet & Violet",no:"Elite Trainer Box",grade:"Sealed",pc:110,c:"#b48be0",status:"satilik",added:2},
   {id:"cz-etb",cat:"sealed",name:"Crown Zenith Elite Trainer Box",set:"Sword & Shield",no:"Elite Trainer Box",grade:"Sealed",pc:85,c:"#d4a637",status:"satilik",added:1}
 ];
 // =====================================
 
 const CATS=[["all","Tümü"],["psa","PSA Slab"],["raw","Raw Kart"],["sealed","Sealed"]];
-const ST={satilik:["Satılık",""],takas:["Takas","b-takas"],satildi:["Satıldı","b-sold"]};
+const ST={satilik:["Satılık",""],satildi:["Satıldı","b-sold"]};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const usd=it=>Math.round(it.pc*CFG.markup);
 const tl=it=>Math.round(usd(it)*CFG.usdTry/50)*50;
@@ -197,9 +196,9 @@ function render(){
 }
 function header(){
   const n=k=>ITEMS.filter(i=>i.cat===k).length;
-  $("stats").innerHTML=`<div><b>${n("psa")}</b><span>PSA slab</span></div><div><b>${n("raw")}</b><span>Raw kart</span></div><div><b>${n("sealed")}</b><span>Sealed</span></div><div><b>${ITEMS.filter(i=>i.status!=="satildi").length}</b><span>Satış / takas</span></div>`;
+  $("stats").innerHTML=`<div><b>${n("psa")}</b><span>PSA slab</span></div><div><b>${n("raw")}</b><span>Raw kart</span></div><div><b>${n("sealed")}</b><span>Sealed</span></div><div><b>${ITEMS.filter(i=>i.status!=="satildi").length}</b><span>Satılık</span></div>`;
   $("cta").innerHTML=`<a class="btn wa" href="${waLink()}" target="_blank" rel="noopener">${ICON.wa}WhatsApp'tan yaz</a><a class="btn ig" href="${igProfile()}" target="_blank" rel="noopener">${ICON.ig}@${esc(CFG.instagram)}</a>`;
-  $("pnote").textContent=`Fiyatlar ${new Date(CFG.updated).toLocaleDateString("tr-TR")} tarihli. TL fiyatları 1 $ = ${CFG.usdTry} ₺ kuruyla hesaplanmıştır. Fiyat pazarlığa ve takasa açıktır.`;
+  $("pnote").textContent=`Fiyatlar ${new Date(CFG.updated).toLocaleDateString("tr-TR")} tarihli. TL fiyatları 1 $ = ${CFG.usdTry} ₺ kuruyla hesaplanmıştır. Fiyat pazarlığa açıktır.`;
   $("foot").textContent=`© ${new Date().getFullYear()} ${CFG.name} · Pokémon TCG Türkiye`;
   $("iglink").href=igProfile();$("iglink").textContent="Instagram: @"+CFG.instagram;
 }
