@@ -61,6 +61,21 @@ main{padding-block:26px 48px}
 .it:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .pic{aspect-ratio:4/5;display:grid;place-items:center;padding:14px;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 38%,transparent),transparent 70%),var(--panel2)}
 .pic img,.pic svg{max-width:100%;max-height:100%;filter:drop-shadow(0 8px 14px rgb(0 0 0/.45))}
+.pic{position:relative}
+.slab{width:min(100%,190px);aspect-ratio:.62;background:linear-gradient(160deg,#f3f6f9,#cfd8e0);border-radius:10px;padding:7px;display:flex;flex-direction:column;gap:7px;box-shadow:inset 0 0 0 2px #fff,0 8px 18px rgb(0 0 0/.45)}
+.lbl{background:#fff;border:2px solid var(--red);border-radius:4px;padding:4px 6px;display:flex;justify-content:space-between;align-items:center;gap:6px;color:#111;min-height:38px}
+.lbl div{display:flex;flex-direction:column;min-width:0}
+.lbl b{font-size:10px;line-height:1.15;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbl small{font-size:8.5px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbl strong{font-size:20px;color:var(--red);font-weight:900;line-height:1}
+.win{flex:1;display:grid;place-items:center;background:#e4eaef;border-radius:4px;overflow:hidden;min-height:0}
+.win img,.win svg{max-height:100%;max-width:100%;object-fit:contain;filter:none!important}
+.pic>img{object-fit:contain;max-height:100%}
+.lang,.qty{position:absolute;bottom:10px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.lang{left:10px;background:#fff;color:#14183a}
+.qty{right:10px;background:var(--blue);color:#fff}
+.dg .slab{width:min(100%,260px)}
+.dg .lbl b{font-size:13px}.dg .lbl small{font-size:11px}.dg .lbl strong{font-size:28px}
 .meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
 .nm{font-weight:700;font-size:16px;line-height:1.25}
 .st{font-size:14px;color:var(--mute)}
@@ -123,37 +138,61 @@ const CFG = {
   name: "Bahodex",
   whatsapp: "905550000000",          // BEISPIEL: deine Nummer mit Ländervorwahl, ohne +
   instagram: "bahodex.tr",
-  markup: 1.4,                       // PriceCharting-Preis × 1,4
-  usdTry: 43,                        // Kurs USD → TL
-  updated: "2026-12-01"
+  markup: 1.4,                       // Marktpreis × 1,4
+  usdTry: 43                         // Ersatz-Kurs, falls der tägliche Kurs fehlt
 };
-// ====== SAMMLUNG (Beispieldaten) ======
-// cat: psa | raw | sealed · pc = PriceCharting-Preis in USD · status: satilik | satildi · img = Foto-Datei (optional)
-const ITEMS = [
-  {id:"charizard-base-psa8",cat:"psa",name:"Charizard",set:"Base Set Unlimited",no:"4/102",grade:"PSA 8",pc:1150,c:"#f08030",status:"satilik",added:12},
-  {id:"umbreon-vmax-alt-psa10",cat:"psa",name:"Umbreon VMAX (Alt Art)",set:"Evolving Skies",no:"215/203",grade:"PSA 10",pc:1890,c:"#7a68b8",status:"satilik",added:11},
-  {id:"pikachu-illus-psa9",cat:"psa",name:"Pikachu Illustration Rare",set:"Scarlet & Violet 151",no:"173/165",grade:"PSA 9",pc:48,c:"#f8d030",status:"satilik",added:10},
-  {id:"mew-ex-sir-psa10",cat:"psa",name:"Mew ex SIR",set:"Paldean Fates",no:"232/091",grade:"PSA 10",pc:265,c:"#f85888",status:"satilik",added:9},
-  {id:"gengar-vmax-alt",cat:"raw",name:"Gengar VMAX (Alt Art)",set:"Fusion Strike",no:"271/264",grade:"Near Mint",pc:390,c:"#8a68c8",status:"satilik",added:8},
-  {id:"giratina-v-alt",cat:"raw",name:"Giratina V (Alt Art)",set:"Lost Origin",no:"186/196",grade:"Near Mint",pc:540,c:"#7a7aa8",status:"satilik",added:7},
-  {id:"lugia-v-alt",cat:"raw",name:"Lugia V (Alt Art)",set:"Silver Tempest",no:"186/195",grade:"Near Mint",pc:205,c:"#9ab0d8",status:"satilik",added:6},
-  {id:"rayquaza-vmax-alt",cat:"raw",name:"Rayquaza VMAX (Alt Art)",set:"Evolving Skies",no:"218/203",grade:"Lightly Played",pc:430,c:"#3a9a5a",status:"satildi",added:5},
-  {id:"es-bb",cat:"sealed",name:"Evolving Skies Booster Box",set:"Sword & Shield",no:"36 booster",grade:"Sealed",pc:1050,c:"#2f6fb3",status:"satilik",added:4},
-  {id:"151-upc",cat:"sealed",name:"151 Ultra Premium Collection",set:"Scarlet & Violet 151",no:"UPC",grade:"Sealed",pc:155,c:"#e3350d",status:"satilik",added:3},
-  {id:"pe-etb",cat:"sealed",name:"Prismatic Evolutions ETB",set:"Scarlet & Violet",no:"Elite Trainer Box",grade:"Sealed",pc:110,c:"#b48be0",status:"satilik",added:2},
-  {id:"cz-etb",cat:"sealed",name:"Crown Zenith Elite Trainer Box",set:"Sword & Shield",no:"Elite Trainer Box",grade:"Sealed",pc:85,c:"#d4a637",status:"satilik",added:1}
-];
+// Die Sammlung kommt aus data/collection.csv (Collectr-Export),
+// Preise und Kurs täglich aus data/prices.json, Zuordnung aus data/map.json.
 // =====================================
 
 const CATS=[["all","Tümü"],["psa","PSA Slab"],["raw","Raw Kart"],["sealed","Sealed"]];
 const ST={satilik:["Satılık",""],satildi:["Satıldı","b-sold"]};
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+let RATE=CFG.usdTry,UPDATED="",ITEMS=[];
 const usd=it=>Math.round(it.pc*CFG.markup);
-const tl=it=>Math.round(usd(it)*CFG.usdTry/50)*50;
+const tl=it=>Math.round(usd(it)*RATE/50)*50;
 const fU=n=>"$"+n.toLocaleString("en-US");
 const fT=n=>n.toLocaleString("tr-TR")+" ₺";
 const S={cat:"all"};
 const $=id=>document.getElementById(id);
+
+function parseCSV(text){
+  const out=[];let row=[],cur="",q=false;text=text.replace(/^﻿/,"");
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++}else q=false}else cur+=c}
+    else if(c==='"')q=true;else if(c===","){row.push(cur);cur=""}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;row.push(cur);out.push(row);row=[];cur=""}
+    else cur+=c}
+  if(cur||row.length){row.push(cur);out.push(row)}
+  const [head,...rest]=out.filter(r=>r.some(x=>x.trim()));
+  const h=head.map(x=>x.trim().replace(/ \(As of .*\)$/,""));
+  return rest.map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]??"").trim()])));
+}
+const num=s=>parseFloat(String(s||"").replace(/,/g,""))||0;
+const slug=s=>s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return `hsl(${h} 70% 55%)`};
+
+function build(rows,map,prices){
+  const P=prices.p||{};const seen={};
+  return rows.map(r=>{
+    const name=r["Product Name"]||"",set=r.Set||"",no=r["Card Number"]||"",grade=r.Grade||"";
+    const m=map[`${set}|${name}|${no}`]||{};const notes=(r.Notes||"").toLowerCase();
+    if(/gizle|hide/.test(notes))return null;
+    const psa=/^PSA/i.test(grade),cat=psa?"psa":(no?"raw":"sealed");
+    const lang=/\(CN\)/.test(name+set)?"CN":(/\(JP\)|\bJP\b/.test(name+set)||m.cat===85?"JP":"EN");
+    const tp=m.pid&&P[m.pid];let tcg=null;
+    if(tp){const v=r.Variance||"";tcg=tp[v]??tp.Normal??tp.Holofoil??Object.values(tp)[0]??null}
+    const ov=num(r["Price Override"]),col=num(r["Market Price"]);
+    const pc=ov>0?ov:(psa?col:(tcg??col));
+    let id=slug(`${name}-${no}-${psa?grade.match(/[\d.]+/)?.[0]:cat}`);if(seen[id])id+="-"+(++seen[id]);else seen[id]=1;
+    return {id,cat,lang,qty:parseInt(r.Quantity)||1,
+      name:name.replace(/\s*\((JP|CN|EN)\)/g,"").trim(),set,no,
+      grade:psa?"PSA "+parseFloat(grade.replace(/[^\d.]/g,"")):(cat==="raw"?"Raw · "+(r["Card Condition"]||"Near Mint"):"Sealed"),
+      variance:r.Variance&&!/^(Normal|Holofoil)$/.test(r.Variance)?r.Variance:"",
+      pc,img:m.img||(m.pid?`img/${m.pid}.jpg`:""),c:hue(name),
+      status:/sold|satıldı|satildi/.test(notes)?"satildi":"satilik"};
+  }).filter(Boolean).sort((a,b)=>(a.status==="satildi")-(b.status==="satildi")||usd(b)-usd(a));
+}
 
 // Bahodex-Logo als Vektor (nachgezeichnet nach dem Instagram-Profilbild)
 const spark=(x,y,r)=>`<path d="M${x} ${y-r}Q${x+r*.18} ${y-r*.18} ${x+r} ${y}Q${x+r*.18} ${y+r*.18} ${x} ${y+r}Q${x-r*.18} ${y+r*.18} ${x-r} ${y}Q${x-r*.18} ${y-r*.18} ${x} ${y-r}Z" fill="#fff" stroke="#14183a" stroke-width="3" stroke-linejoin="round"/>`;
@@ -172,34 +211,36 @@ ${spark(148,52,11)}${spark(58,62,6)}${spark(152,80,5)}`;
 const ICON={wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>',
 ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>'};
 
-function waLink(it){const t=it?`Merhaba! Bahodex'te "${it.name} – ${it.set} (${it.grade})" ile ilgileniyorum. Fiyat: ${fU(usd(it))}. Hâlâ mevcut mu?`:"Merhaba! Bahodex koleksiyonunu gördüm, bir kart hakkında yazmak istiyorum.";return `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}`}
+function waLink(it){const t=it?`Merhaba! Bahodex'te "${it.name} – ${it.set}${it.no?" #"+it.no:""} (${it.grade})" ile ilgileniyorum. Fiyat: ${fU(usd(it))}. Hâlâ mevcut mu?`:"Merhaba! Bahodex koleksiyonunu gördüm, bir kart hakkında yazmak istiyorum.";return `https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(t)}`}
 const igDM=()=>`https://ig.me/m/${CFG.instagram}`;
 const igProfile=()=>`https://www.instagram.com/${CFG.instagram}/`;
 
-// Platzhalter-Grafik, solange kein Foto da ist
 function art(it){
   const c=it.c,init=esc(it.name[0]);
-  const face=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#f5d76e"/><rect x="${x+6}" y="${y+6}" width="${w-12}" height="${h-12}" rx="3" fill="${c}"/><rect x="${x+12}" y="${y+26}" width="${w-24}" height="${h*.42}" rx="2" fill="#fff" opacity=".85"/><text x="${x+w/2}" y="${y+26+h*.3}" text-anchor="middle" font-size="${h*.22}" font-weight="800" fill="${c}" font-family="Rubik,sans-serif">${init}</text><rect x="${x+12}" y="${y+14}" width="${w*.5}" height="6" rx="3" fill="#fff" opacity=".8"/><rect x="${x+12}" y="${y+h*.62}" width="${w-24}" height="5" rx="2.5" fill="#fff" opacity=".6"/><rect x="${x+12}" y="${y+h*.7}" width="${w*.6}" height="5" rx="2.5" fill="#fff" opacity=".6"/>`;
-  if(it.cat==="psa")return `<svg viewBox="0 0 160 260" width="160" height="260"><rect x="2" y="2" width="156" height="256" rx="10" fill="#e9eef2" stroke="#b9c3cc" stroke-width="2"/><rect x="10" y="10" width="140" height="46" rx="4" fill="#fff" stroke="#e8442a" stroke-width="3"/><text x="18" y="29" font-size="11" font-weight="700" fill="#222" font-family="Rubik,sans-serif">${esc((it.name.length>15?it.name.slice(0,14)+"…":it.name).toUpperCase())}</text><text x="18" y="45" font-size="9" fill="#555" font-family="Rubik,sans-serif">#${esc(it.no)}</text><text x="142" y="45" text-anchor="end" font-size="20" font-weight="800" fill="#e8442a" font-family="Rubik,sans-serif">${esc(it.grade.replace("PSA ",""))}</text>${face(20,66,120,178)}</svg>`;
-  if(it.cat==="raw")return `<svg viewBox="0 0 140 196" width="150" height="210">${face(0,0,140,196)}</svg>`;
-  return `<svg viewBox="0 0 200 180" width="210" height="190"><path d="M30 40 L120 20 L190 40 L100 62Z" fill="${c}" style="filter:brightness(1.25)"/><path d="M30 40 L100 62 L100 170 L30 146Z" fill="${c}"/><path d="M100 62 L190 40 L190 140 L100 170Z" fill="${c}" style="filter:brightness(.72)"/><path d="M40 70 L92 86 L92 120 L40 104Z" fill="#fff" opacity=".85"/><text x="66" y="104" text-anchor="middle" font-size="22" font-weight="800" fill="${c}" font-family="Rubik,sans-serif">${init}</text><path d="M112 78 L180 60 L180 74 L112 92Z" fill="#fff" opacity=".35"/></svg>`;
+  const face=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#f5d76e"/><rect x="${x+6}" y="${y+6}" width="${w-12}" height="${h-12}" rx="3" fill="${c}"/><rect x="${x+12}" y="${y+26}" width="${w-24}" height="${h*.42}" rx="2" fill="#fff" opacity=".85"/><text x="${x+w/2}" y="${y+26+h*.3}" text-anchor="middle" font-size="${h*.22}" font-weight="800" fill="${c}" font-family="Rubik,sans-serif">${init}</text>`;
+  if(it.cat==="sealed")return `<svg viewBox="0 0 200 180" width="210" height="190"><path d="M30 40 L120 20 L190 40 L100 62Z" fill="${c}" style="filter:brightness(1.25)"/><path d="M30 40 L100 62 L100 170 L30 146Z" fill="${c}"/><path d="M100 62 L190 40 L190 140 L100 170Z" fill="${c}" style="filter:brightness(.72)"/><text x="66" y="110" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="Rubik,sans-serif">${init}</text></svg>`;
+  return `<svg viewBox="0 0 140 196" width="140" height="196">${face(0,0,140,196)}</svg>`;
 }
-const pic=it=>it.img?`<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy">`:art(it);
+const raw=it=>it.img?`<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="fb" hidden>${art(it)}</span>`:art(it);
+const pic=it=>it.cat!=="psa"?raw(it):`<div class="slab"><div class="lbl" lang="en"><div><b>${esc(it.name)}</b><small>${esc(it.set)} #${esc(it.no)}</small></div><strong>${esc(it.grade.replace("PSA ",""))}</strong></div><div class="win">${raw(it)}</div></div>`;
+const langB=it=>it.lang==="EN"?"":`<span class="lang">${it.lang}</span>`;
+const qtyB=it=>it.qty>1?`<span class="qty">${it.qty} adet</span>`:"";
 
 function render(){
-  const list=ITEMS.filter(i=>S.cat==="all"||i.cat===S.cat).sort((a,b)=>(a.status==="satildi")-(b.status==="satildi")||b.added-a.added);
+  const list=ITEMS.filter(i=>S.cat==="all"||i.cat===S.cat);
   $("tabs").innerHTML=CATS.map(([k,l])=>`<button class="tab" data-k="${k}" aria-pressed="${S.cat===k}">${l}<small>${k==="all"?ITEMS.length:ITEMS.filter(i=>i.cat===k).length}</small></button>`).join("");
   $("grid").innerHTML=list.length?list.map(it=>`<article class="it" tabindex="0" data-id="${esc(it.id)}" style="--c:${esc(it.c)}">
-    <div class="pic">${pic(it)}</div>
-    <div class="meta"><div class="nm">${esc(it.name)}</div><div class="st">${esc(it.set)} · ${esc(it.grade)}</div>
+    <div class="pic">${pic(it)}${langB(it)}${qtyB(it)}</div>
+    <div class="meta"><div class="nm">${esc(it.name)}</div><div class="st">${esc(it.set)}${it.no?" · #"+esc(it.no):""} · ${esc(it.grade)}</div>
     <div class="row"><span class="tag">${fU(usd(it))}</span><span class="badge ${ST[it.status][1]}">${ST[it.status][0]}</span></div>
     <div class="try">≈ ${fT(tl(it))}</div></div></article>`).join(""):`<p class="empty">Bu kategoride şu an ürün yok.</p>`;
 }
 function header(){
-  const n=k=>ITEMS.filter(i=>i.cat===k).length;
+  const n=k=>ITEMS.filter(i=>i.cat===k).reduce((s,i)=>s+i.qty,0);
   $("stats").innerHTML=`<div><b>${n("psa")}</b><span>PSA slab</span></div><div><b>${n("raw")}</b><span>Raw kart</span></div><div><b>${n("sealed")}</b><span>Sealed</span></div><div><b>${ITEMS.filter(i=>i.status!=="satildi").length}</b><span>Satılık</span></div>`;
   $("cta").innerHTML=`<a class="btn wa" href="${waLink()}" target="_blank" rel="noopener">${ICON.wa}WhatsApp</a><a class="btn ig" href="${igProfile()}" target="_blank" rel="noopener">${ICON.ig}@${esc(CFG.instagram)}</a>`;
-  $("pnote").textContent=`Fiyatlar ${new Date(CFG.updated).toLocaleDateString("tr-TR")} tarihli. TL fiyatları 1 $ = ${CFG.usdTry} ₺ kuruyla hesaplanmıştır. Fiyat pazarlığa açıktır.`;
+  const d=UPDATED?new Date(UPDATED).toLocaleDateString("tr-TR"):"";
+  $("pnote").textContent=`Fiyatlar her gün otomatik güncellenir${d?" (son güncelleme: "+d+")":""}. TL fiyatları 1 $ = ${RATE.toLocaleString("tr-TR")} ₺ kuruyla hesaplanmıştır. Fiyat pazarlığa açıktır.`;
   $("foot").textContent=`© ${new Date().getFullYear()} ${CFG.name} · Pokémon TCG Türkiye`;
   $("iglink").href=igProfile();$("iglink").textContent="Instagram: @"+CFG.instagram;
 }
@@ -209,8 +250,8 @@ function open(id){
   d.innerHTML=`<div class="dg" style="--c:${esc(it.c)}"><div class="pic">${pic(it)}</div><div class="dt">
     <span class="badge ${ST[it.status][1]}" style="align-self:flex-start">${ST[it.status][0]}</span>
     <h2>${esc(it.name)}</h2>
-    <dl><dt>Set</dt><dd>${esc(it.set)}</dd><dt>No.</dt><dd>${esc(it.no)}</dd><dt>Durum</dt><dd>${esc(it.grade)}</dd><dt>Kategori</dt><dd>${CATS.find(c=>c[0]===it.cat)[1]}</dd></dl>
-    <div><span class="big">${fU(usd(it))}</span><div class="try">≈ ${fT(tl(it))}</div></div>
+    <dl><dt>Set</dt><dd>${esc(it.set)}</dd>${it.no?`<dt>No.</dt><dd>${esc(it.no)}</dd>`:""}<dt>Durum</dt><dd>${esc(it.grade)}</dd>${it.variance?`<dt>Versiyon</dt><dd>${esc(it.variance)}</dd>`:""}<dt>Dil</dt><dd>${{EN:"İngilizce",JP:"Japonca",CN:"Çince"}[it.lang]}</dd>${it.qty>1?`<dt>Adet</dt><dd>${it.qty}</dd>`:""}</dl>
+    <div><span class="big">${fU(usd(it))}</span>${it.qty>1?` <span class="try">/ adet</span>`:""}<div class="try">≈ ${fT(tl(it))}</div></div>
     ${it.status==="satildi"?`<p class="note">Bu ürün satıldı. Benzerleri için yazabilirsin.</p>`:""}
     <a class="btn wa" href="${waLink(it)}" target="_blank" rel="noopener">${ICON.wa}WhatsApp</a>
     <a class="btn ig2" href="${igDM()}" target="_blank" rel="noopener">${ICON.ig}Instagram DM</a>
@@ -224,8 +265,14 @@ $("dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("dlg").close()});
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){S.cat=b.dataset.k;render()}});
 $("grid").addEventListener("click",e=>{const a=e.target.closest(".it");if(a)open(a.dataset.id)});
 $("grid").addEventListener("keydown",e=>{const a=e.target.closest(".it");if(a&&(e.key==="Enter"||e.key===" ")){e.preventDefault();open(a.dataset.id)}});
-header();render();
-const h=location.hash.slice(1);if(h)open(h);
+$("grid").innerHTML=`<p class="empty">Yükleniyor…</p>`;
+const get=(u,t)=>fetch(u,{cache:"no-cache"}).then(r=>r.ok?(t?r.text():r.json()):(t?"":{})).catch(()=>t?"":{});
+Promise.all([get("data/collection.csv",1),get("data/map.json"),get("data/prices.json")]).then(([csv,map,prices])=>{
+  if(prices.usdTry)RATE=prices.usdTry;UPDATED=prices.updated||"";
+  ITEMS=csv?build(parseCSV(csv),map,prices):[];
+  header();render();
+  const h=location.hash.slice(1);if(h)open(h);
+});
 window.addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(k)open(k)});
 }
 </script>
