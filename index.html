@@ -97,6 +97,7 @@ main{padding-block:26px 48px}
 .b-sold{background:rgb(232 68 42/.14);color:#ff9a87;border-color:rgb(232 68 42/.4)}
 .empty{padding:40px 0;color:var(--mute);text-align:center}
 dialog{border:1px solid var(--line);border-radius:20px;padding:0;width:min(860px,calc(100vw - 24px));background:var(--panel);color:var(--ink)}
+dialog{overscroll-behavior:contain;max-height:calc(100dvh - 24px);overflow-y:auto}
 dialog::backdrop{background:rgb(4 5 20/.75)}
 .dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative}
 .dg .pic{aspect-ratio:auto;min-height:420px;padding:32px}
@@ -275,11 +276,14 @@ function open(id){
     <a class="btn ig2" href="${igDM()}" target="_blank" rel="noopener">${ICON.ig}Instagram DM</a>
   </div><button class="x" aria-label="Kapat">×</button></div>`;
   d.querySelector(".x").onclick=()=>d.close();
-  if(!d.open)d.showModal();
+  if(!d.open){lock();d.showModal();}
   d.querySelector(".x").focus({preventScroll:true});d.scrollTop=0;
   if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
 }
-$("dlg").addEventListener("close",()=>history.replaceState(null,"",location.pathname+location.search));
+let SY=0;
+function lock(){SY=scrollY;const b=document.body.style;b.position="fixed";b.top=-SY+"px";b.left="0";b.right="0";b.overflow="hidden"}
+function unlock(){const b=document.body.style;b.position=b.top=b.left=b.right=b.overflow="";scrollTo(0,SY)}
+$("dlg").addEventListener("close",()=>{unlock();history.replaceState(null,"",location.pathname+location.search)});
 $("dlg").addEventListener("click",e=>{if(e.target.id==="dlg")$("dlg").close()});
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){S.cat=b.dataset.k;render()}});
 $("grid").addEventListener("click",e=>{const a=e.target.closest(".it");if(a)open(a.dataset.id)});
