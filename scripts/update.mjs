@@ -99,4 +99,11 @@ for (const pid of pids) {
   try { await cutout(buf, out); console.log("img", out); } catch (e) { console.warn("cutout failed", pid, e.message); }
   await fs.rm(local, { force: true });
 }
+// ---------- 5. Bilder aus eigener Quelle (map.json: imgUrl + img) ----------
+for (const [k, m] of Object.entries(map)) {
+  if (!m.imgUrl || !m.img) continue;
+  if (await fs.stat(m.img).catch(() => null)) continue;
+  try { const r = await fetch(m.imgUrl, UA); if (!r.ok) throw new Error(r.status); await cutout(Buffer.from(await r.arrayBuffer()), m.img); console.log("img", m.img); }
+  catch (e) { console.warn("img failed", k, e.message); }
+}
 console.log(`rows ${rows.length}, new matches ${newMatches}, priced ${Object.keys(keep).length}, usdTry ${usdTry}`);
