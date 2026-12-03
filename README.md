@@ -27,3 +27,7 @@ Foto in den Ordner `img/` hochladen und in `data/map.json` beim Artikel `"img": 
 - `data/prices.json` – tägliche Preise und USD→TRY-Kurs (automatisch)
 - `scripts/update.mjs`, `.github/workflows/update-prices.yml` – der tägliche Job
 - GitHub Pages aus `main`, Domain über `CNAME`.
+
+## PriceCharting-Links
+
+Jeder Artikel verlinkt auf seine genaue PriceCharting-Seite. Der Link steht in `data/map.json` im Feld `"pc"` des Artikels. Neue Artikel ohne `"pc"` verlinken automatisch auf die PriceCharting-Suche, bis dort ein Link eingetragen ist.

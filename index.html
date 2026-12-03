@@ -261,7 +261,7 @@ function build(rows,map,prices){
       name:name.replace(/\s*\((JP|CN|EN)\)/g,"").trim(),set,no,
       grade:psa?"PSA "+parseFloat(grade.replace(/[^\d.]/g,"")):(cat==="raw"?"Raw · "+(r["Card Condition"]||"Near Mint"):"Sealed"),
       rarity:r.Rarity||"",variance:r.Variance&&!/^(Normal|Holofoil)$/.test(r.Variance)?r.Variance:"",
-      pc,img:m.img||(m.pid?`img/${m.pid}.webp`:""),c:hue(name),
+      pc,pcLink:m.pc||"",img:m.img||(m.pid?`img/${m.pid}.webp`:""),c:hue(name),
       status:/sold|satıldı|satildi/.test(notes)?"satildi":"satilik"};
   }).filter(Boolean).sort((a,b)=>(a.status==="satildi")-(b.status==="satildi")||usd(b)-usd(a));
 }
@@ -297,7 +297,7 @@ const raw=it=>it.img?`<img src="${esc(it.img)}" alt="${esc(it.name)}" loading="l
 const GD={10:"GEM MT",9:"MINT",8:"NM-MT",7:"NM",6:"EX-MT",5:"EX"};
 const pic=it=>{if(it.cat!=="psa")return raw(it);const g=parseFloat(it.grade.replace(/[^\d.]/g,""));
   return `<div class="slab"><div class="lbl" lang="en"><div class="lf"><em>PSA</em><div class="l2"><small>${GD[Math.floor(g)]||""}</small><b>${g}</b></div></div></div><div class="win">${raw(it)}</div></div>`};
-const pcURL=it=>"https://www.pricecharting.com/search-products?type=prices&q="+encodeURIComponent([it.lang==="JP"?"Japanese":it.lang==="CN"?"Chinese":"",it.name.replace(/\(.*?\)/g,""),it.set.replace(/\s*\((JP|CN)\)/,""),it.no.split("/")[0]].filter(Boolean).join(" "));
+const pcURL=it=>it.pcLink?esc(it.pcLink):"https://www.pricecharting.com/search-products?type=prices&q="+encodeURIComponent([it.lang==="JP"?"Japanese":it.lang==="CN"?"Chinese":"",it.name.replace(/\(.*?\)/g,""),it.set.replace(/\s*\((JP|CN)\)/,""),it.no.split("/")[0]].filter(Boolean).join(" "));
 const langB=it=>"";
 const chips=it=>`<div class="chips">${it.cat==="psa"?`<span class="chip c-psa">${esc(it.grade)}</span>`:it.cat==="raw"?`<span class="chip">Raw</span>`:`<span class="chip">Sealed</span>`}<span class="chip">${T().lang[it.lang]}</span></div>`;
 const qtyB=it=>"";
