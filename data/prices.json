@@ -1,35 +1,35 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "source": "TCGplayer market price via tcgcsv.com",
- "usdTry": 51.09,
+ "usdTry": 51.17,
  "p": {
   "106521": {
    "1st Edition Holofoil": 725,
-   "Unlimited Holofoil": 217.72
+   "Unlimited Holofoil": 217.48
   },
   "218791": {
-   "Normal": 195.05
+   "Normal": 196.69
   },
   "503313": {
-   "Normal": 483.73
+   "Normal": 484.69
   },
   "566513": {
-   "Holofoil": 22.14
+   "Holofoil": 22.21
   },
   "566544": {
-   "Holofoil": 332.59
+   "Holofoil": 328.47
   },
   "570737": {
-   "Holofoil": 28.09
+   "Holofoil": 27.99
   },
   "571439": {
    "Holofoil": 18.23
   },
   "571759": {
-   "Holofoil": 100.54
+   "Holofoil": 101.24
   },
   "572706": {
-   "Holofoil": 36.17
+   "Holofoil": 35.66
   },
   "587856": {
    "Holofoil": 255.92
@@ -41,61 +41,61 @@
    "Holofoil": 128.8
   },
   "602681": {
-   "Holofoil": 293.63
+   "Holofoil": 291.71
   },
   "624676": {
-   "Normal": 108.21
+   "Normal": 110.48
   },
   "624679": {
-   "Normal": 387.34
+   "Normal": 377.74
   },
   "628274": {
    "Normal": 18.06
   },
   "629066": {
-   "Holofoil": 347.51
+   "Holofoil": 345.35
   },
   "629067": {
-   "Holofoil": 79.05
+   "Holofoil": 77.85
   },
   "647173": {
-   "Holofoil": 5.7
+   "Holofoil": 5.64
   },
   "647174": {
-   "Holofoil": 4.25
+   "Holofoil": 4.23
   },
   "647196": {
-   "Holofoil": 37.08
+   "Holofoil": 37.15
   },
   "647197": {
-   "Holofoil": 47.82
+   "Holofoil": 48.1
   },
   "649586": {
-   "Normal": 26.09
+   "Normal": 25.96
   },
   "655886": {
-   "Holofoil": 627.8
+   "Holofoil": 620.39
   },
   "665894": {
-   "Holofoil": 20.18
+   "Holofoil": 20.15
   },
   "665908": {
-   "Holofoil": 70.3
+   "Holofoil": 68.13
   },
   "665911": {
-   "Holofoil": 232.6
+   "Holofoil": 231.63
   },
   "665917": {
-   "Holofoil": 131.51
+   "Holofoil": 131.34
   },
   "668496": {
-   "Normal": 129.07
+   "Normal": 133.65
   },
   "676088": {
-   "Holofoil": 535.53
+   "Holofoil": 544.34
   },
   "704143": {
-   "Normal": 124.67
+   "Normal": 82.78
   }
  }
 }
