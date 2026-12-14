@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "source": "TCGplayer market price via tcgcsv.com",
- "usdTry": 51.23,
+ "usdTry": 51.24,
  "p": {
   "106521": {
    "1st Edition Holofoil": 725,
-   "Unlimited Holofoil": 217.48
+   "Unlimited Holofoil": 216.64
   },
   "218791": {
-   "Normal": 196.85
+   "Normal": 197.89
   },
   "503313": {
-   "Normal": 480.86
+   "Normal": 481.78
   },
   "566513": {
-   "Holofoil": 22.21
+   "Holofoil": 22.1
   },
   "566544": {
    "Holofoil": 328.47
@@ -23,16 +23,16 @@
    "Holofoil": 27.95
   },
   "571439": {
-   "Holofoil": 18.26
+   "Holofoil": 18.15
   },
   "571759": {
    "Holofoil": 101.24
   },
   "572706": {
-   "Holofoil": 35.63
+   "Holofoil": 35.73
   },
   "587856": {
-   "Holofoil": 255.92
+   "Holofoil": 254.35
   },
   "594630": {
    "Holofoil": 273.39
@@ -41,13 +41,13 @@
    "Holofoil": 128.8
   },
   "602681": {
-   "Holofoil": 291.71
+   "Holofoil": 291.56
   },
   "624676": {
-   "Normal": 111.56
+   "Normal": 108.04
   },
   "624679": {
-   "Normal": 374.62
+   "Normal": 372.06
   },
   "628274": {
    "Normal": 18.03
@@ -56,46 +56,46 @@
    "Holofoil": 345.35
   },
   "629067": {
-   "Holofoil": 77.85
+   "Holofoil": 77.14
   },
   "647173": {
-   "Holofoil": 5.62
+   "Holofoil": 5.53
   },
   "647174": {
-   "Holofoil": 4.22
+   "Holofoil": 4.2
   },
   "647196": {
-   "Holofoil": 37.1
+   "Holofoil": 36.68
   },
   "647197": {
-   "Holofoil": 48.58
+   "Holofoil": 48.99
   },
   "649586": {
-   "Normal": 25.83
+   "Normal": 25.73
   },
   "655886": {
-   "Holofoil": 620.39
+   "Holofoil": 582.39
   },
   "665894": {
-   "Holofoil": 20.21
+   "Holofoil": 20.01
   },
   "665908": {
-   "Holofoil": 68.13
+   "Holofoil": 67.41
   },
   "665911": {
    "Holofoil": 231.63
   },
   "665917": {
-   "Holofoil": 131.08
+   "Holofoil": 130.97
   },
   "668496": {
-   "Normal": 134.25
+   "Normal": 133.82
   },
   "676088": {
-   "Holofoil": 543.81
+   "Holofoil": 541.25
   },
   "704143": {
-   "Normal": 119.4
+   "Normal": 120.78
   }
  }
 }
