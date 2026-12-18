@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "source": "TCGplayer market price via tcgcsv.com",
- "usdTry": 51.31,
+ "usdTry": 51.39,
  "p": {
   "106521": {
    "1st Edition Holofoil": 725,
    "Unlimited Holofoil": 217.88
   },
   "218791": {
-   "Normal": 196.41
+   "Normal": 195.37
   },
   "503313": {
    "Normal": 481.08
   },
   "566513": {
-   "Holofoil": 22.26
+   "Holofoil": 22
   },
   "566544": {
-   "Holofoil": 328.47
+   "Holofoil": 324.79
   },
   "570737": {
-   "Holofoil": 27.69
+   "Holofoil": 27.79
   },
   "571439": {
-   "Holofoil": 18.15
+   "Holofoil": 18.19
   },
   "571759": {
    "Holofoil": 100.55
@@ -44,10 +44,10 @@
    "Holofoil": 291.42
   },
   "624676": {
-   "Normal": 111.64
+   "Normal": 110.92
   },
   "624679": {
-   "Normal": 372.48
+   "Normal": 371.56
   },
   "628274": {
    "Normal": 18.03
@@ -59,25 +59,25 @@
    "Holofoil": 77.14
   },
   "647173": {
-   "Holofoil": 5.33
+   "Holofoil": 5.25
   },
   "647174": {
-   "Holofoil": 4.12
+   "Holofoil": 4.15
   },
   "647196": {
    "Holofoil": 35.55
   },
   "647197": {
-   "Holofoil": 49.71
+   "Holofoil": 50.01
   },
   "649586": {
-   "Normal": 25.4
+   "Normal": 25.35
   },
   "655886": {
    "Holofoil": 582.39
   },
   "665894": {
-   "Holofoil": 19.86
+   "Holofoil": 19.81
   },
   "665908": {
    "Holofoil": 66.61
@@ -86,16 +86,16 @@
    "Holofoil": 229.97
   },
   "665917": {
-   "Holofoil": 131.39
+   "Holofoil": 131.49
   },
   "668496": {
-   "Normal": 132.78
+   "Normal": 134.18
   },
   "676088": {
-   "Holofoil": 541.3
+   "Holofoil": 536.78
   },
   "704143": {
-   "Normal": 119.93
+   "Normal": 115.38
   }
  }
 }
